@@ -17,7 +17,7 @@
             <Setter Property="Opacity" Value="0.8" />
         </Style>
     </Window.Styles>
-  
+
     <StackPanel Orientation="Horizontal">
         <StackPanel Orientation="Vertical" Width="550">
             <DockPanel>
@@ -54,10 +54,10 @@
                 </toolbar:Toolbar>
                 <TextBlock Height="120" Padding="8,5">Welcome to Avalonia!</TextBlock>
             </DockPanel>
-          
+
             <!-- Window Separator -->
             <Panel Height="3" Background="DarkGray" />
-          
+
             <DockPanel>
                 <!-- Menu -->
                 <Menu DockPanel.Dock="Top" Height="30">
@@ -93,10 +93,10 @@
                 <TextBlock Height="120" Padding="8,5">Welcome to Avalonia!</TextBlock>
             </DockPanel>
         </StackPanel>
-      
+
         <!-- Window Separator -->
         <Panel Width="3" Background="DarkGray" />
-      
+
         <!-- Toolbar (Vertical) -->
         <toolbar:Toolbar DockPanel.Dock="Left" DisplayMode="Compact" Orientation="Vertical">
             <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}" />

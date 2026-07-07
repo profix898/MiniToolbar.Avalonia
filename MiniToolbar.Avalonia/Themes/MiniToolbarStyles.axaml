@@ -1,8 +1,8 @@
 ﻿<themes:MiniToolbarStyles xmlns="https://github.com/avaloniaui"
-                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                   xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia"
-                   xmlns:themes="clr-namespace:MiniToolbar.Avalonia.Themes"
-                   x:Class="MiniToolbar.Avalonia.Themes.MiniToolbarStyles">
+                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia"
+                          xmlns:themes="clr-namespace:MiniToolbar.Avalonia.Themes"
+                          x:Class="MiniToolbar.Avalonia.Themes.MiniToolbarStyles">
 
     <themes:MiniToolbarStyles.Resources>
         <ResourceDictionary>

@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia">
-  
+
     <!-- Toolbar -->
     <ControlTheme x:Key="{x:Type toolbar:Toolbar}" TargetType="toolbar:Toolbar">
         <Setter Property="Template">

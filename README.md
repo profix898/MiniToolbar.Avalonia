@@ -6,75 +6,110 @@ MiniToolbar.Avalonia
 
 [<img src="screenshot.png" width="800" />](screenshot.png)
 
-Documentation
+Compatibility
 ------------
-There is currently only very limited documentation (incl. API docs) available. Please refer to the *DemoApp* for preliminary instructions and usage examples. This README adds a short API overview and basic usage examples to get started quickly.
+- Avalonia 12
+- .NET 10
 
 Installation
 ------------
 Install the package from NuGet:
 
-    dotnet add package MiniToolbar.Avalonia
+```bash
+dotnet add package MiniToolbar.Avalonia
+```
 
-Basic concepts / API
+Setup
+-----
+Add the toolbar styles to your application styles:
+
+```xml
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia.Themes;assembly=MiniToolbar.Avalonia"
+             x:Class="MyApp.App">
+  <Application.Styles>
+    <FluentTheme />
+    <toolbar:MiniToolbarStyles />
+  </Application.Styles>
+</Application>
+```
+
+Basic Concepts / API
 --------------------
-- Toolbar (MiniToolbar.Avalonia.Toolbar)
+- `Toolbar` (`MiniToolbar.Avalonia.Toolbar`)
   - A templated control that hosts a sequence of toolbar items.
-  - Properties:
-    - Orientation (Horizontal / Vertical)
-    - DisplayMode (Normal / Compact)
-    - Items (ObservableCollection<IToolbarItem>) — content collection for direct child items
-    - ItemsSource (IEnumerable<IToolbarItem>) — bindable source (the control mirrors the collection into Items)
-  - Template part: PART_ToolbarPanel (StackPanel) where item controls are inserted.
+  - `Orientation`: `Horizontal` or `Vertical`.
+  - `DisplayMode`: `Normal` or `Compact`.
+  - `Items`: direct content collection for toolbar item controls.
+  - `ItemsSource`: bindable source mirrored into `Items` for collections of `IToolbarItem` controls.
+  - Template part: `PART_ToolbarPanel` (`StackPanel`) where item controls are inserted.
 
-- ToolbarButton (MiniToolbar.Avalonia.ToolbarButton)
-  - A lightweight button intended for use inside a Toolbar.
-  - Properties:
-    - Icon (object) — can be a path geometry, control, or image; templates decide how to render it
-    - Text (string) — label text shown next to or below the icon depending on template/styles
-  - Notes: ToolbarButton does not support customizing the Content or ContentTemplate. Use Text and Icon instead.
+- `ToolbarButton` (`MiniToolbar.Avalonia.ToolbarButton`)
+  - A lightweight button intended for use inside a `Toolbar`.
+  - `Icon`: optional icon content. Controls and images are supported by the default templates.
+  - `Text`: optional label text shown with or instead of the icon depending on styles and display mode.
+  - Inherits the normal Avalonia `Button` command, content, and click APIs.
 
-Usage examples
+- Other toolbar items
+  - `ToolbarCheckBox`
+  - `ToolbarComboBox`
+  - `ToolbarLabel`
+  - `ToolbarSeparator`
+
+Usage Examples
 --------------
-XAML example (in an Avalonia window or user control):
+XAML example:
 
-    xmlns:mt="clr-namespace:MiniToolbar.Avalonia;assembly=MiniToolbar.Avalonia"
+```xml
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia;assembly=MiniToolbar.Avalonia">
+  <toolbar:Toolbar Orientation="Horizontal" DisplayMode="Normal">
+    <toolbar:ToolbarButton Text="New" Click="New_Click" />
+    <toolbar:ToolbarButton Text="Open" Click="Open_Click" />
+    <toolbar:ToolbarSeparator />
+    <toolbar:ToolbarLabel>Mode</toolbar:ToolbarLabel>
+    <toolbar:ToolbarComboBox SelectedIndex="0">
+      <ComboBoxItem>Avalonia</ComboBoxItem>
+      <ComboBoxItem>.NET MAUI</ComboBoxItem>
+      <ComboBoxItem>WinForms</ComboBoxItem>
+    </toolbar:ToolbarComboBox>
+    <toolbar:ToolbarCheckBox>Enabled</toolbar:ToolbarCheckBox>
+  </toolbar:Toolbar>
+</Window>
+```
 
-    <mt:Toolbar Orientation="Horizontal" DisplayMode="Normal">
-      <mt:ToolbarButton Text="New" Click="New_Click" Icon="/Assets/new.png" />
-      <mt:ToolbarButton Text="Open" Click="Open_Click" Icon="/Assets/open.png" />
-      <mt:ToolbarButton Text="Save" Click="Save_Click" Icon="/Assets/save.png" />
-    </mt:Toolbar>
+Code-behind example using `ItemsSource`:
 
-You can also bind the ItemsSource to a view-model collection of IToolbarItem implementations (or create ToolbarButtons in code-behind):
+```csharp
+using System.Collections.ObjectModel;
+using Avalonia.Controls;
+using MiniToolbar.Avalonia;
 
-C# (code-behind) example:
+public partial class MainWindow : Window
+{
+    public ObservableCollection<IToolbarItem> ToolbarItems { get; } = new();
 
-    using MiniToolbar.Avalonia;
-    using Avalonia.Controls;
-    using System.Collections.ObjectModel;
-
-    public partial class MainWindow : Window
+    public MainWindow()
     {
-        public ObservableCollection<IToolbarItem> ToolbarItems { get; } = new();
+        InitializeComponent();
 
-        public MainWindow()
-        {
-            InitializeComponent();
+        ToolbarItems.Add(new ToolbarButton { Text = "New" });
+        ToolbarItems.Add(new ToolbarButton { Text = "Open" });
+        ToolbarItems.Add(new ToolbarSeparator());
+        ToolbarItems.Add(new ToolbarCheckBox { Content = "Enabled" });
 
-            ToolbarItems.Add(new ToolbarButton { Text = "New", Icon = "/Assets/new.png" });
-            ToolbarItems.Add(new ToolbarButton { Text = "Open", Icon = "/Assets/open.png" });
-
-            // Assuming your XAML binds ItemsSource to ToolbarItems
-            // this.FindControl<Toolbar>("MyToolbar").ItemsSource = ToolbarItems;
-        }
+        this.FindControl<Toolbar>("MyToolbar")!.ItemsSource = ToolbarItems;
     }
+}
+```
 
-Notes and tips
+Notes and Tips
 --------------
-- Use DisplayMode="Compact" to enable the compact styling (styles control when text is shown/hidden).
-- The control raises the usual Button Click events on ToolbarButton.
-- For advanced visuals, provide DataTemplates or custom styles in your application theme files. See the Themes/ folder and DemoApp for example styles.
+- Use `DisplayMode="Compact"` to hide button text when an icon is available.
+- `ToolbarButton` raises the usual Avalonia `Button` events and supports the usual button APIs.
+- For advanced visuals, provide additional `DataTemplate`s or custom styles in your application theme files. See the `Themes` folder and `DemoApp` for examples.
 
 License
 -------

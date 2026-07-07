@@ -17,7 +17,7 @@
             <Setter Property="Opacity" Value="0.8" />
         </Style>
     </Window.Styles>
-  
+
     <StackPanel Orientation="Horizontal">
         <StackPanel Orientation="Vertical" Width="550">
             <DockPanel>
@@ -37,7 +37,8 @@
 
                 <!-- Toolbar (Horizontal) -->
                 <toolbar:Toolbar DockPanel.Dock="Top">
-                    <toolbar:ToolbarButton Text="Button A" Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}" Click="ButtonAClick" />
+                    <toolbar:ToolbarButton Text="Button A" Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}"
+                                           Click="ButtonAClick" />
                     <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=Settings}" Click="ButtonAClick" />
                     <toolbar:ToolbarSeparator />
                     <toolbar:ToolbarButton Text="Button C" Click="ButtonAClick" />
@@ -54,10 +55,10 @@
                 </toolbar:Toolbar>
                 <TextBlock Height="120" Padding="8,5">Welcome to Avalonia!</TextBlock>
             </DockPanel>
-          
+
             <!-- Window Separator -->
             <Panel Height="3" Background="DarkGray" />
-          
+
             <DockPanel>
                 <!-- Menu -->
                 <Menu DockPanel.Dock="Top" Height="30">
@@ -76,7 +77,8 @@
                 <!-- Toolbar (Horizontal + Compact) -->
                 <toolbar:Toolbar x:Name="HorizontalCompactToolbar" DisplayMode="Compact" DockPanel.Dock="Top">
                     <!--<toolbar:ToolbarButton Text="Button A" Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}" Click="ButtonAClick" />-->
-                    <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}" Click="ButtonAClick" />
+                    <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}"
+                                           Click="ButtonAClick" />
                     <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=Settings}" Click="ButtonAClick" />
                     <toolbar:ToolbarSeparator />
                     <toolbar:ToolbarButton Text="Button C" Click="ButtonAClick" />
@@ -99,13 +101,14 @@
                 </StackPanel>
             </DockPanel>
         </StackPanel>
-      
+
         <!-- Window Separator -->
         <Panel Width="3" Background="DarkGray" />
-      
+
         <!-- Toolbar (Vertical) -->
         <toolbar:Toolbar DockPanel.Dock="Left" Orientation="Vertical">
-            <toolbar:ToolbarButton Text="Button A" Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}" Click="ButtonAClick" />
+            <toolbar:ToolbarButton Text="Button A" Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}"
+                                   Click="ButtonAClick" />
             <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=Settings}" Click="ButtonAClick" />
             <toolbar:ToolbarSeparator />
             <toolbar:ToolbarButton Text="Button C" Click="ButtonAClick" />

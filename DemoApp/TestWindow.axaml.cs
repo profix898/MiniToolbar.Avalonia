@@ -8,11 +8,7 @@ namespace DemoApp;
 
 public partial class TestWindow : Window
 {
-    private readonly ObservableCollection<IToolbarItem> itemsList = new ObservableCollection<IToolbarItem>
-    {
-        new ToolbarButton { Text = "Button A" },
-        new ToolbarButton { Text = "Button B" }
-    };
+    private readonly ObservableCollection<IToolbarItem> itemsList = new() { new ToolbarButton { Text = "Button A" }, new ToolbarButton { Text = "Button B" } };
 
     public TestWindow()
     {

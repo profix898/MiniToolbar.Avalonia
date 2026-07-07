@@ -1,8 +1,6 @@
 ﻿using System;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Templates;
-using Avalonia.Metadata;
 
 namespace MiniToolbar.Avalonia;
 
@@ -15,22 +13,9 @@ public class ToolbarButton : Button, IToolbarItem
     public ToolbarButton()
     {
         Classes.Add("ToolbarButton");
+        UpdateStateClasses();
     }
 
-    [Content]
-    [DependsOn(nameof(ContentTemplate))]
-    public object? Content
-    {
-        get { return GetValue(ContentProperty); }
-        set { throw new NotSupportedException($"{nameof(ToolbarButton)} does not support custom {nameof(Content)} and {nameof(ContentTemplate)}. Use .{nameof(Text)} and .{nameof(Icon)} properties."); }
-    }
-
-    public IDataTemplate? ContentTemplate
-    {
-        get { return null; }
-        set { throw new NotSupportedException($"{nameof(ToolbarButton)} does not support custom {nameof(Content)} and {nameof(ContentTemplate)}. Use .{nameof(Text)} and .{nameof(Icon)} properties."); }
-    } 
-    
     public object? Icon
     {
         get { return GetValue(IconProperty); }
@@ -54,10 +39,11 @@ public class ToolbarButton : Button, IToolbarItem
         base.OnPropertyChanged(change);
 
         if (change.Property == IconProperty || change.Property == TextProperty)
-        {
-            // Let the ControlTemplate and any DataTemplates handle rendering of Icon/Text.
-            // Only update state (CSS-like classes) here so styles/selectors can react.
-            Classes.Set("NoIcon", Icon == null);
-        }
+            UpdateStateClasses();
+    }
+
+    private void UpdateStateClasses()
+    {
+        Classes.Set("NoIcon", Icon == null);
     }
 }

@@ -1,14 +1,15 @@
 ﻿using System;
-using Avalonia;
-using Avalonia.Controls.Primitives;
-using Avalonia.Metadata;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Linq;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
+using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
+using Avalonia.Metadata;
 
 namespace MiniToolbar.Avalonia;
 
@@ -22,12 +23,13 @@ public class Toolbar : TemplatedControl
         Compact,
         Normal
     }
-    
+
     #endregion
 
     private StackPanel? toolbarPanel;
+    private INotifyCollectionChanged? itemsSourceCollectionChanged;
 
-    public static readonly StyledProperty<Orientation> OrientationProperty = AvaloniaProperty.Register<Toolbar, Orientation>(nameof(Orientation), Orientation.Horizontal);
+    public static readonly StyledProperty<Orientation> OrientationProperty = AvaloniaProperty.Register<Toolbar, Orientation>(nameof(Orientation));
 
     public static readonly StyledProperty<DisplayModeEnum> DisplayModeProperty = AvaloniaProperty.Register<Toolbar, DisplayModeEnum>(nameof(DisplayMode), DisplayModeEnum.Normal);
 
@@ -51,7 +53,7 @@ public class Toolbar : TemplatedControl
     }
 
     [Content]
-    public ObservableCollection<IToolbarItem> Items { get; } = new ObservableCollection<IToolbarItem>();
+    public ObservableCollection<IToolbarItem> Items { get; } = new();
 
     public IEnumerable<IToolbarItem>? ItemsSource
     {
@@ -66,12 +68,8 @@ public class Toolbar : TemplatedControl
         toolbarPanel = e.NameScope.Find<StackPanel>("PART_ToolbarPanel");
         if (toolbarPanel != null)
         {
-            toolbarPanel.Children.Clear();
-            toolbarPanel.Children.AddRange(Items.OfType<Control>());
-
-            Classes.Set("Horizontal", Orientation == Orientation.Horizontal);
-            Classes.Set("Vertical", Orientation == Orientation.Vertical);
-            Classes.Set("CompactStyle", DisplayMode == DisplayModeEnum.Compact);
+            RebuildToolbarPanel();
+            UpdateStyleClasses();
         }
     }
 
@@ -80,13 +78,17 @@ public class Toolbar : TemplatedControl
         base.OnPropertyChanged(change);
 
         if (change.Property == OrientationProperty)
-            Classes.Set("Vertical", Orientation == Orientation.Vertical);
+            UpdateStyleClasses();
         else if (change.Property == DisplayModeProperty)
-            Classes.Set("CompactStyle", DisplayMode == DisplayModeEnum.Compact);
+            UpdateStyleClasses();
         else if (change.Property == ItemsSourceProperty)
         {
-            if (ItemsSource is INotifyCollectionChanged notifyCollectionChanged)
-                notifyCollectionChanged.CollectionChanged += (_, _) => { UpdateItemsFromItemsSource(); };
+            if (itemsSourceCollectionChanged != null)
+                itemsSourceCollectionChanged.CollectionChanged -= OnItemsSourceCollectionChanged;
+
+            itemsSourceCollectionChanged = ItemsSource as INotifyCollectionChanged;
+            if (itemsSourceCollectionChanged != null)
+                itemsSourceCollectionChanged.CollectionChanged += OnItemsSourceCollectionChanged;
 
             UpdateItemsFromItemsSource();
         }
@@ -105,43 +107,71 @@ public class Toolbar : TemplatedControl
         }
     }
 
+    private void OnItemsSourceCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        UpdateItemsFromItemsSource();
+    }
+
+    private void RebuildToolbarPanel()
+    {
+        if (toolbarPanel == null)
+            return;
+
+        toolbarPanel.Children.Clear();
+        toolbarPanel.Children.AddRange(Items.OfType<Control>());
+    }
+
+    private void UpdateStyleClasses()
+    {
+        Classes.Set("Horizontal", Orientation == Orientation.Horizontal);
+        Classes.Set("Vertical", Orientation == Orientation.Vertical);
+        Classes.Set("CompactStyle", DisplayMode == DisplayModeEnum.Compact);
+    }
+
+    private static Control[] GetControls(IList? items)
+    {
+        return items?.OfType<Control>().ToArray() ?? Array.Empty<Control>();
+    }
+
     private void OnItemsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         if (toolbarPanel == null)
             return;
 
+        var newControls = GetControls(e.NewItems);
+        var oldControls = GetControls(e.OldItems);
+
         switch (e.Action)
         {
             case NotifyCollectionChangedAction.Add:
                 if (e.NewStartingIndex != -1)
-                    toolbarPanel.Children.InsertRange(e.NewStartingIndex, e.NewItems.OfType<Control>());
+                    toolbarPanel.Children.InsertRange(e.NewStartingIndex, newControls);
                 else
-                    toolbarPanel.Children.AddRange(e.NewItems.OfType<Control>());
+                    toolbarPanel.Children.AddRange(newControls);
                 break;
             case NotifyCollectionChangedAction.Remove:
-                if (e.NewStartingIndex != -1)
-                    toolbarPanel.Children.RemoveRange(e.NewStartingIndex, e.OldItems.OfType<Control>().Count());
+                if (e.OldStartingIndex != -1)
+                    toolbarPanel.Children.RemoveRange(e.OldStartingIndex, oldControls.Length);
                 else
-                    toolbarPanel.Children.RemoveAll(e.OldItems.OfType<Control>());
+                    toolbarPanel.Children.RemoveAll(oldControls);
                 break;
             case NotifyCollectionChangedAction.Replace:
-                if (e.NewStartingIndex != -1)
+                if (e.OldStartingIndex != -1)
                 {
-                    toolbarPanel.Children.RemoveRange(e.NewStartingIndex, e.OldItems.OfType<Control>().Count());
-                    toolbarPanel.Children.InsertRange(e.OldStartingIndex, e.NewItems.OfType<Control>());
+                    toolbarPanel.Children.RemoveRange(e.OldStartingIndex, oldControls.Length);
+                    toolbarPanel.Children.InsertRange(e.OldStartingIndex, newControls);
                 }
                 else
                 {
-                    toolbarPanel.Children.RemoveAll(e.OldItems.OfType<Control>());
-                    toolbarPanel.Children.AddRange(e.NewItems.OfType<Control>());
+                    toolbarPanel.Children.RemoveAll(oldControls);
+                    toolbarPanel.Children.AddRange(newControls);
                 }
                 break;
             case NotifyCollectionChangedAction.Move:
-                OnItemsCollectionChanged(sender, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Remove, e.OldStartingIndex, e.OldItems));
-                OnItemsCollectionChanged(sender, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, e.NewStartingIndex, e.NewItems));
+                RebuildToolbarPanel();
                 break;
             case NotifyCollectionChangedAction.Reset:
-                toolbarPanel.Children.Clear();
+                RebuildToolbarPanel();
                 break;
             default:
                 throw new ArgumentOutOfRangeException();
