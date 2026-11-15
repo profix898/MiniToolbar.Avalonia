@@ -1,6 +1,6 @@
 # MiniToolbar.Avalonia
 
-Small toolbar controls for **Avalonia 12.1.6+ / .NET 10** applications. Build horizontal or vertical toolbars with buttons, labels, separators, combo boxes, checkboxes, toggles, menus, text and numeric inputs, and sliders. Normal mode shows icons and labels; compact mode hides labels when an icon is present and preserves text-only actions.
+Toolbar controls for **Avalonia 12.1.6+ / .NET 10** applications. Build horizontal or vertical toolbars with buttons, labels, separators, combo boxes, checkboxes, toggles, menus, text and numeric inputs, and sliders. Normal mode shows icons and labels; compact mode hides labels when an icon is present and preserves text-only actions.
 
 ## Quick start
 
@@ -106,18 +106,15 @@ Alternatively, add controls to `Toolbar.Items` directly. `ItemsSource` mirrors i
 
 Built-in styles support light and dark themes. Override resources in application or container scope: `ToolbarBackgroundColor`, `ToolbarTextColor`, `ToolbarBackgroundHover`, and `ToolbarBackgroundPressed` control colors. `ToolbarNormalHeight` / `ToolbarCompactHeight` default to 60 / 40; button heights default to 48 / 32. Increase these when using larger icons or content. Resource changes apply at runtime.
 
-See the [user guide and demo](https://github.com/profix898/MiniToolbar.Avalonia#readme) for all controls, examples, resource keys, and custom-template guidance.
-
-Licensed under MIT.
-
 ### Custom themes
-
 Register your Avalonia theme before `MiniToolbarStyles`. Native toolbar controls retain that theme's templates and behavior; the application must supply themes for the native controls it uses. MiniToolbar's dimensions and spacing are dynamic resources in `Themes/MiniToolbarStyles.axaml`; its light/dark brushes are in the merged `Themes/Colors.axaml` dictionary. Native template internals remain the responsibility of the host theme.
 
 Override resources on a toolbar or enclosing container, for example:
 
 ```xml
-<toolbar:Toolbar>
+<toolbar:Toolbar xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia;assembly=MiniToolbar.Avalonia">
     <toolbar:Toolbar.Resources>
         <x:Double x:Key="ToolbarComboBoxMinWidth">160</x:Double>
         <x:Double x:Key="ToolbarButtonNormalHeight">52</x:Double>
@@ -131,3 +128,7 @@ Override resources on a toolbar or enclosing container, for example:
 Spacing resources include `ToolbarButtonPadding`, `ToolbarButtonTextPadding`, `ToolbarButtonSpacing`, `ToolbarActionPadding`, `ToolbarInputPadding`, `ToolbarComboBoxPadding`, and `ToolbarCheckBoxPadding`. Margins use `ToolbarButtonMargin`, `ToolbarItemMargin` (combo boxes, check boxes, horizontal separators), `ToolbarActionMargin`, `ToolbarInputMargin` (inputs and content hosts), `ToolbarHorizontalSpacing` (horizontal panel and slider), `ToolbarVerticalPanelMargin`, `ToolbarVerticalSeparatorMargin`, and `ToolbarVerticalSliderMargin`. Labels share `ToolbarButtonPadding`.
 
 Use `ToolbarButtonCornerRadius` / `ToolbarControlCornerRadius` for rounding and `ToolbarHorizontalBorderThickness`, `ToolbarVerticalBorderThickness`, `ToolbarButtonBorderThickness`, `ToolbarButtonFocusBorderThickness`, and `ToolbarComboBoxItemBorderThickness` for borders. `ToolbarControlMinHeight` defaults to zero so native action buttons and inputs can fit compact rows; `ToolbarButtonDisabledOpacity` controls disabled button opacity. All width and height defaults, including `ToolbarComboBoxMinWidth`, can be overridden without replacing a template. Explicit values on individual controls take precedence.
+
+See the [user guide and demo](https://github.com/profix898/MiniToolbar.Avalonia#readme) for all controls, examples, resource keys, and custom-template guidance.
+
+Licensed under MIT.

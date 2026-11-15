@@ -66,8 +66,8 @@
         </ResourceDictionary>
     </themes:MiniToolbarStyles.Resources>
 
-    <!-- Menu (use same background for menu and toolbar by default) -->
-    <Style Selector="Menu">
+    <!-- Menus hosted in a toolbar -->
+    <Style Selector="toolbar|Toolbar Menu">
         <Setter Property="Background" Value="{DynamicResource ToolbarBackgroundColor}" />
     </Style>
 

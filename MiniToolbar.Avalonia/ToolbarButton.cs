@@ -50,7 +50,7 @@ public class ToolbarButton : Button, IToolbarItem
     {
         base.OnPropertyChanged(change);
 
-        if (change.Property == IconProperty || change.Property == TextProperty || change.Property == ContentProperty)
+        if (change.Property == IconProperty || change.Property == TextProperty || change.Property == ContentProperty || change.Property == ContentTemplateProperty)
             UpdateStateClasses();
     }
 
@@ -58,6 +58,6 @@ public class ToolbarButton : Button, IToolbarItem
     {
         Classes.Set("NoIcon", Icon == null || Icon is string path && string.IsNullOrWhiteSpace(path));
         Classes.Set("HasText", !string.IsNullOrEmpty(Text));
-        Classes.Set("HasContent", Content != null);
+        Classes.Set("HasContent", Content != null || ContentTemplate != null);
     }
 }

@@ -2,7 +2,7 @@
 
 [![NuGet](https://img.shields.io/nuget/v/MiniToolbar.Avalonia?style=flat-square&logo=nuget&color=blue)](https://www.nuget.org/packages/MiniToolbar.Avalonia)
 
-Small toolbar controls for **Avalonia 12 / .NET 10** applications: horizontal or vertical layouts, normal and compact display modes, resource images, control icons, and live item collections.
+Toolbar controls for **Avalonia 12.1.6+ / .NET 10** applications: horizontal or vertical layouts, normal and compact display modes, resource images, control icons, and live item collections.
 
 [![Normal, compact, and vertical toolbars from the demo](screenshot.png)](screenshot.png)
 
@@ -55,21 +55,21 @@ When compiled bindings are enabled, declare the containing view's `x:DataType` f
 
 ## Controls
 
-| Control | Purpose |
-|---|---|
-| `Toolbar` | Hosts `IToolbarItem` controls in a stack panel |
-| `ToolbarButton` | Button with optional `Icon`, `Text`, and normal Avalonia command/click behavior |
-| `ToolbarLabel` | Label for a nearby action or selector |
-| `ToolbarComboBox` | Standard combo box sized for a toolbar |
-| `ToolbarCheckBox` | Standard checkbox sized for a toolbar |
-| `ToolbarSeparator` | Separator that follows the toolbar's orientation and display mode |
-| `ToolbarToggleButton` | On/off actions using `IsChecked`, such as bold or snap mode |
-| `ToolbarDropDownButton` | Opens a `Flyout` or `MenuFlyout` |
-| `ToolbarSplitButton` | Primary command with a separate dropdown action |
-| `ToolbarTextBox` | Search or filter text input |
-| `ToolbarNumericUpDown` | Numeric input with minimum, maximum, and increment |
-| `ToolbarSlider` | Continuous adjustment such as opacity or zoom |
-| `ToolbarItemHost` | Hosts an arbitrary control, such as a progress indicator or status badge |
+| Control                 | Purpose                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `Toolbar`               | Hosts `IToolbarItem` controls in a stack panel                                  |
+| `ToolbarButton`         | Button with optional `Icon`, `Text`, and normal Avalonia command/click behavior |
+| `ToolbarLabel`          | Label for a nearby action or selector                                           |
+| `ToolbarComboBox`       | Standard combo box sized for a toolbar                                          |
+| `ToolbarCheckBox`       | Standard checkbox sized for a toolbar                                           |
+| `ToolbarSeparator`      | Separator that follows the toolbar's orientation and display mode               |
+| `ToolbarToggleButton`   | On/off actions using `IsChecked`, such as bold or snap mode                     |
+| `ToolbarDropDownButton` | Opens a `Flyout` or `MenuFlyout`                                                |
+| `ToolbarSplitButton`    | Primary command with a separate dropdown action                                 |
+| `ToolbarTextBox`        | Search or filter text input                                                     |
+| `ToolbarNumericUpDown`  | Numeric input with minimum, maximum, and increment                              |
+| `ToolbarSlider`         | Continuous adjustment such as opacity or zoom                                   |
+| `ToolbarItemHost`       | Hosts an arbitrary control, such as a progress indicator or status badge        |
 
 All controls are in the `MiniToolbar.Avalonia` namespace. Styles are in `MiniToolbar.Avalonia.Themes`.
 
@@ -147,7 +147,7 @@ items.Move(items.Count - 1, 0);
 items.RemoveAt(items.Count - 1);
 ```
 
-`ItemsSource` is mirrored into `Items`; replacing or clearing the source updates that collection. Prefer changing the source while it is assigned. Source changes preserve unchanged control instances and their visual attachment. A plain enumerable is a snapshot until reassigned; use `ObservableCollection` for live changes. Update collections on the UI thread.
+`ItemsSource` is mirrored into `Items`; replacing or clearing the source updates that collection. Prefer changing the source while it is assigned. Source changes preserve unchanged control instances and their visual attachment. A plain enumerable is a snapshot until a different source instance is assigned; use `ObservableCollection` for live changes. Update collections on the UI thread.
 
 Items are control instances, not data models: the toolbar does not create controls through item templates. Custom items can implement `IToolbarItem`; only those deriving from `Control` are displayed. Use distinct control instances, each belonging to one toolbar at a time. Removing an item does not dispose resources owned by your application.
 
@@ -155,21 +155,44 @@ Items are control instances, not data models: the toolbar does not create contro
 
 The default styles include light and dark colors. Override resources in application or container scope:
 
-| Resource | Default |
-|---|---|
-| `ToolbarNormalHeight` / `ToolbarCompactHeight` | 60 / 40 |
-| `ToolbarButtonNormalHeight` / `ToolbarButtonCompactHeight` | 48 / 32 |
-| `ToolbarButtonWidth` | 32 minimum content width |
-| `ToolbarButtonImageSize` | 24 |
-| `ToolbarSeparatorNormalHeight` / `ToolbarSeparatorCompactHeight` | 42 / 24 |
-| `ToolbarComboBoxNormalHeight` / `ToolbarComboBoxCompactHeight` | 48 / 28 |
-| `ToolbarInputNormalHeight` / `ToolbarInputCompactHeight` | 32 / 28 for text and numeric inputs |
-| `ToolbarTextBoxMinWidth` / `ToolbarNumericUpDownMinWidth` | 140 / 90 |
-| `ToolbarSliderMinWidth` / `ToolbarSliderMinHeight` | 100 for horizontal / vertical sliders |
+| Resource                                                         | Default                               |
+| ---------------------------------------------------------------- | ------------------------------------- |
+| `ToolbarNormalHeight` / `ToolbarCompactHeight`                   | 60 / 40                               |
+| `ToolbarButtonNormalHeight` / `ToolbarButtonCompactHeight`       | 48 / 32                               |
+| `ToolbarButtonWidth`                                             | 32 minimum content width              |
+| `ToolbarButtonImageSize`                                         | 24                                    |
+| `ToolbarSeparatorNormalHeight` / `ToolbarSeparatorCompactHeight` | 42 / 24                               |
+| `ToolbarComboBoxNormalHeight` / `ToolbarComboBoxCompactHeight`   | 48 / 28                               |
+| `ToolbarInputNormalHeight` / `ToolbarInputCompactHeight`         | 32 / 28 for text and numeric inputs   |
+| `ToolbarTextBoxMinWidth` / `ToolbarNumericUpDownMinWidth`        | 140 / 90                              |
+| `ToolbarSliderMinWidth` / `ToolbarSliderMinHeight`               | 100 for horizontal / vertical sliders |
 
 Color resources include `ToolbarBackgroundColor`, `ToolbarBorderColor`, `ToolbarTextColor`, `ToolbarBackgroundHover`, `ToolbarBackgroundPressed`, and `ToolbarSeparatorColor`. Size and color overrides can update at runtime. Increase toolbar/button heights when using larger icons or content.
 
 A custom `Toolbar` template should provide a `StackPanel` named `PART_ToolbarPanel`. A custom button theme can replace the default icon/content presentation.
+
+### Custom themes
+Register your Avalonia theme before `MiniToolbarStyles`. Native toolbar controls retain that theme's templates and behavior; the application must supply themes for the native controls it uses. MiniToolbar's dimensions and spacing are dynamic resources in `Themes/MiniToolbarStyles.axaml`; its light/dark brushes are in the merged `Themes/Colors.axaml` dictionary. Native template internals remain the responsibility of the host theme.
+
+Override resources on a toolbar or enclosing container, for example:
+
+```xml
+<toolbar:Toolbar xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia;assembly=MiniToolbar.Avalonia">
+    <toolbar:Toolbar.Resources>
+        <x:Double x:Key="ToolbarComboBoxMinWidth">160</x:Double>
+        <x:Double x:Key="ToolbarButtonNormalHeight">52</x:Double>
+        <Thickness x:Key="ToolbarActionPadding">12,4</Thickness>
+        <CornerRadius x:Key="ToolbarControlCornerRadius">6</CornerRadius>
+    </toolbar:Toolbar.Resources>
+    <toolbar:ToolbarToggleButton Content="Snap" />
+</toolbar:Toolbar>
+```
+
+Spacing resources include `ToolbarButtonPadding`, `ToolbarButtonTextPadding`, `ToolbarButtonSpacing`, `ToolbarActionPadding`, `ToolbarInputPadding`, `ToolbarComboBoxPadding`, and `ToolbarCheckBoxPadding`. Margins use `ToolbarButtonMargin`, `ToolbarItemMargin` (combo boxes, check boxes, horizontal separators), `ToolbarActionMargin`, `ToolbarInputMargin` (inputs and content hosts), `ToolbarHorizontalSpacing` (horizontal panel and slider), `ToolbarVerticalPanelMargin`, `ToolbarVerticalSeparatorMargin`, and `ToolbarVerticalSliderMargin`. Labels share `ToolbarButtonPadding`.
+
+Use `ToolbarButtonCornerRadius` / `ToolbarControlCornerRadius` for rounding and `ToolbarHorizontalBorderThickness`, `ToolbarVerticalBorderThickness`, `ToolbarButtonBorderThickness`, `ToolbarButtonFocusBorderThickness`, and `ToolbarComboBoxItemBorderThickness` for borders. `ToolbarControlMinHeight` defaults to zero so native action buttons and inputs can fit compact rows; `ToolbarButtonDisabledOpacity` controls disabled button opacity. All width and height defaults, including `ToolbarComboBoxMinWidth`, can be overridden without replacing a template. Explicit values on individual controls take precedence.
 
 ## Demo and development
 
@@ -185,25 +208,3 @@ Release packages are written to `Build/Release/Packages`. Versioning uses `v`-pr
 ## License
 
 MIT. See [LICENSE.txt](LICENSE.txt).
-
-### Custom themes
-
-Register your Avalonia theme before `MiniToolbarStyles`. Native toolbar controls retain that theme's templates and behavior; the application must supply themes for the native controls it uses. MiniToolbar's dimensions and spacing are dynamic resources in `Themes/MiniToolbarStyles.axaml`; its light/dark brushes are in the merged `Themes/Colors.axaml` dictionary. Native template internals remain the responsibility of the host theme.
-
-Override resources on a toolbar or enclosing container, for example:
-
-```xml
-<toolbar:Toolbar>
-    <toolbar:Toolbar.Resources>
-        <x:Double x:Key="ToolbarComboBoxMinWidth">160</x:Double>
-        <x:Double x:Key="ToolbarButtonNormalHeight">52</x:Double>
-        <Thickness x:Key="ToolbarActionPadding">12,4</Thickness>
-        <CornerRadius x:Key="ToolbarControlCornerRadius">6</CornerRadius>
-    </toolbar:Toolbar.Resources>
-    <toolbar:ToolbarToggleButton Content="Snap" />
-</toolbar:Toolbar>
-```
-
-Spacing resources include `ToolbarButtonPadding`, `ToolbarButtonTextPadding`, `ToolbarButtonSpacing`, `ToolbarActionPadding`, `ToolbarInputPadding`, `ToolbarComboBoxPadding`, and `ToolbarCheckBoxPadding`. Margins use `ToolbarButtonMargin`, `ToolbarItemMargin` (combo boxes, check boxes, horizontal separators), `ToolbarActionMargin`, `ToolbarInputMargin` (inputs and content hosts), `ToolbarHorizontalSpacing` (horizontal panel and slider), `ToolbarVerticalPanelMargin`, `ToolbarVerticalSeparatorMargin`, and `ToolbarVerticalSliderMargin`. Labels share `ToolbarButtonPadding`.
-
-Use `ToolbarButtonCornerRadius` / `ToolbarControlCornerRadius` for rounding and `ToolbarHorizontalBorderThickness`, `ToolbarVerticalBorderThickness`, `ToolbarButtonBorderThickness`, `ToolbarButtonFocusBorderThickness`, and `ToolbarComboBoxItemBorderThickness` for borders. `ToolbarControlMinHeight` defaults to zero so native action buttons and inputs can fit compact rows; `ToolbarButtonDisabledOpacity` controls disabled button opacity. All width and height defaults, including `ToolbarComboBoxMinWidth`, can be overridden without replacing a template. Explicit values on individual controls take precedence.
