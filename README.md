@@ -47,7 +47,7 @@ Basic Concepts / API
 
 - `ToolbarButton` (`MiniToolbar.Avalonia.ToolbarButton`)
   - A lightweight button intended for use inside a `Toolbar`.
-  - `Icon`: optional icon content. Controls and images are supported by the default templates.
+  - `Icon`: optional icon content. Controls, images (`IImage`/`Bitmap`), and absolute `avares://` image paths are supported by the default templates.
   - `Text`: optional label text shown with or instead of the icon depending on styles and display mode.
   - Inherits the normal Avalonia `Button` command, content, and click APIs.
 
@@ -79,6 +79,22 @@ XAML example:
   </toolbar:Toolbar>
 </Window>
 ```
+
+Resource image icons can be specified directly or supplied through a binding:
+
+```xml
+<toolbar:ToolbarButton Text="Place" Icon="avares://MyApp/Assets/Icons/Place.png" />
+```
+
+Include the image as an Avalonia resource in the application project (and replace `MyApp` with its assembly name):
+
+```xml
+<ItemGroup>
+  <AvaloniaResource Include="Assets\Icons\Place.png" />
+</ItemGroup>
+```
+
+Image icons use the `ToolbarButtonImageSize` resource (24 by default). Control icons continue to be displayed directly.
 
 Code-behind example using `ItemsSource`:
 
