@@ -56,7 +56,7 @@
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<!--<IncludeSymbols>true</IncludeSymbols>
     	<SymbolPackageFormat>snupkg</SymbolPackageFormat>-->
-		<PackageOutputPath>$(SolutionDir)\Build\$(Configuration)\Packages\</PackageOutputPath>
+		<PackageOutputPath>$(MSBuildThisFileDirectory)Build\$(Configuration)\Packages\</PackageOutputPath>
 	</PropertyGroup>
 	<!-- NuGet Assets -->
 	<ItemGroup>

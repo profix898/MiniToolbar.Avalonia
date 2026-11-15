@@ -6,10 +6,12 @@ using MiniToolbar.Avalonia;
 
 namespace DemoApp;
 
+/// <summary>Provides interactive examples of direct and source-bound toolbar item updates.</summary>
 public partial class TestWindow : Window
 {
     private readonly ObservableCollection<IToolbarItem> itemsList = new() { new ToolbarButton { Text = "Button A" }, new ToolbarButton { Text = "Button B" } };
 
+    /// <summary>Initializes the window and its toolbar examples.</summary>
     public TestWindow()
     {
         InitializeComponent();

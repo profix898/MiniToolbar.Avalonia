@@ -1,4 +1,4 @@
-﻿<themes:MiniToolbarStyles xmlns="https://github.com/avaloniaui"
+<themes:MiniToolbarStyles xmlns="https://github.com/avaloniaui"
                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                           xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia"
                           xmlns:themes="clr-namespace:MiniToolbar.Avalonia.Themes"
@@ -25,6 +25,39 @@
             <x:Double x:Key="ToolbarComboBoxCompactHeight">28</x:Double>
             <x:Double x:Key="ToolbarComboBoxNormalHeight">48</x:Double>
 
+            <x:Double x:Key="ToolbarInputNormalHeight">32</x:Double>
+            <x:Double x:Key="ToolbarInputCompactHeight">28</x:Double>
+            <x:Double x:Key="ToolbarTextBoxMinWidth">140</x:Double>
+            <x:Double x:Key="ToolbarNumericUpDownMinWidth">90</x:Double>
+            <x:Double x:Key="ToolbarSliderMinWidth">100</x:Double>
+            <x:Double x:Key="ToolbarSliderMinHeight">100</x:Double>
+
+            <x:Double x:Key="ToolbarComboBoxMinWidth">120</x:Double>
+            <x:Double x:Key="ToolbarControlMinHeight">0</x:Double>
+            <Thickness x:Key="ToolbarButtonPadding">4,2</Thickness>
+            <Thickness x:Key="ToolbarButtonTextPadding">4,0</Thickness>
+            <Thickness x:Key="ToolbarActionPadding">8,2</Thickness>
+            <Thickness x:Key="ToolbarInputPadding">6,2</Thickness>
+            <Thickness x:Key="ToolbarComboBoxPadding">10,2,0,2</Thickness>
+            <Thickness x:Key="ToolbarCheckBoxPadding">8,0,4,0</Thickness>
+            <Thickness x:Key="ToolbarButtonMargin">0</Thickness>
+            <Thickness x:Key="ToolbarItemMargin">5,0,5,0</Thickness>
+            <Thickness x:Key="ToolbarVerticalSeparatorMargin">0,5,0,5</Thickness>
+            <Thickness x:Key="ToolbarActionMargin">2,0</Thickness>
+            <Thickness x:Key="ToolbarInputMargin">4,0</Thickness>
+            <Thickness x:Key="ToolbarHorizontalSpacing">6,0</Thickness>
+            <Thickness x:Key="ToolbarVerticalSliderMargin">0,6</Thickness>
+            <Thickness x:Key="ToolbarVerticalPanelMargin">4,6</Thickness>
+            <CornerRadius x:Key="ToolbarControlCornerRadius">3</CornerRadius>
+            <Thickness x:Key="ToolbarHorizontalBorderThickness">0,1,0,1</Thickness>
+            <Thickness x:Key="ToolbarVerticalBorderThickness">0,0,1,0</Thickness>
+            <Thickness x:Key="ToolbarComboBoxItemBorderThickness">0</Thickness>
+            <Thickness x:Key="ToolbarButtonFocusBorderThickness">1</Thickness>
+            <x:Double x:Key="ToolbarButtonDisabledOpacity">0.5</x:Double>
+            <x:Double x:Key="ToolbarButtonSpacing">2</x:Double>
+            <CornerRadius x:Key="ToolbarButtonCornerRadius">6</CornerRadius>
+            <Thickness x:Key="ToolbarButtonBorderThickness">0</Thickness>
+
             <ResourceDictionary.MergedDictionaries>
                 <MergeResourceInclude Source="/Themes/Colors.axaml" />
                 <MergeResourceInclude Source="/Themes/Controls/Toolbar.axaml" />
@@ -40,62 +73,74 @@
 
     <!-- Toolbar -->
     <Style Selector="toolbar|Toolbar.Horizontal > Border">
-        <Setter Property="BorderThickness" Value="0,1,0,1" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ToolbarHorizontalBorderThickness}" />
     </Style>
     <Style Selector="toolbar|Toolbar.Vertical > Border">
-        <Setter Property="BorderThickness" Value="0,0,1,0" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ToolbarVerticalBorderThickness}" />
     </Style>
     <Style Selector="toolbar|Toolbar.Horizontal > Border > Panel">
-        <Setter Property="Height" Value="{StaticResource ToolbarNormalHeight}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarNormalHeight}" />
     </Style>
     <Style Selector="toolbar|Toolbar.Horizontal.CompactStyle > Border > Panel">
-        <Setter Property="Height" Value="{StaticResource ToolbarCompactHeight}" />
-    </Style>
-    <Style Selector="toolbar|Toolbar.Vertical > Border > Panel > StackPanel">
-        <Setter Property="Margin" Value="4,0" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarCompactHeight}" />
     </Style>
 
     <!-- ToolbarButton -->
     <Style Selector="toolbar|ToolbarButton">
-        <Setter Property="Height" Value="{StaticResource ToolbarButtonNormalHeight}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonNormalHeight}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource ToolbarTextColor}" />
         <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="Margin" Value="0" />
-        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarButtonMargin}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarButtonPadding}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="toolbar|Toolbar.CompactStyle toolbar|ToolbarButton">
-        <Setter Property="Height" Value="{StaticResource ToolbarButtonCompactHeight}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonCompactHeight}" />
     </Style>
-    <Style Selector="toolbar|ToolbarButton > StackPanel">
-        <Setter Property="MinWidth" Value="{StaticResource ToolbarButtonWidth}" />
-        <Setter Property="Orientation" Value="Vertical" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Spacing" Value="2" />
+    <Style Selector="toolbar|ToolbarButton /template/ StackPanel">
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarButtonWidth}" />
+        <Setter Property="Spacing" Value="{DynamicResource ToolbarButtonSpacing}" />
     </Style>
-    <Style Selector="toolbar|ToolbarButton > StackPanel > Image">
-        <Setter Property="Width" Value="{StaticResource ToolbarButtonImageSize}" />
-        <Setter Property="Height" Value="{StaticResource ToolbarButtonImageSize}" />
-        <Setter Property="Opacity" Value="0.8" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="toolbar|ToolbarButton > StackPanel > TextBlock">
-        <Setter Property="Foreground" Value="{DynamicResource ToolbarTextColor}" />
-        <Setter Property="Padding" Value="4,0" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="toolbar|Toolbar.CompactStyle toolbar|ToolbarButton > StackPanel > TextBlock">
+    <Style Selector="toolbar|ToolbarButton /template/ TextBlock#PART_Text">
+        <Setter Property="Padding" Value="{DynamicResource ToolbarButtonTextPadding}" />
         <Setter Property="IsVisible" Value="False" />
     </Style>
-    <Style Selector="toolbar|Toolbar.CompactStyle toolbar|ToolbarButton.NoIcon > StackPanel > TextBlock">
+    <Style Selector="toolbar|ToolbarButton.HasText /template/ TextBlock#PART_Text">
         <Setter Property="IsVisible" Value="True" />
     </Style>
-    <Style Selector="toolbar|Toolbar.CompactStyle toolbar|ToolbarButton.NoIcon > StackPanel > Image">
+    <Style Selector="toolbar|Toolbar.CompactStyle toolbar|ToolbarButton /template/ TextBlock#PART_Text">
         <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="toolbar|Toolbar.CompactStyle toolbar|ToolbarButton.NoIcon.HasText /template/ TextBlock#PART_Text">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="toolbar|ToolbarButton.NoIcon /template/ ContentControl#PART_Icon">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="toolbar|ToolbarButton:disabled /template/ Border#PART_Border">
+        <Setter Property="Opacity" Value="{DynamicResource ToolbarButtonDisabledOpacity}" />
+    </Style>
+    <Style Selector="toolbar|ToolbarButton:focus-visible /template/ Border#PART_Border">
+        <Setter Property="BorderBrush" Value="{DynamicResource ToolbarTextColor}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ToolbarButtonFocusBorderThickness}" />
+    </Style>
+
+    <Style Selector="toolbar|ToolbarButton /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="toolbar|ToolbarButton.HasContent /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="toolbar|ToolbarButton.HasText /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="toolbar|Toolbar.CompactStyle toolbar|ToolbarButton /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="toolbar|Toolbar.CompactStyle toolbar|ToolbarButton.NoIcon.HasContent:not(.HasText) /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="IsVisible" Value="True" />
     </Style>
 
     <!-- Hover / Pressed visual states for toolbar buttons -->
@@ -108,75 +153,174 @@
 
     <!-- ToolbarSeparator -->
     <Style Selector="toolbar|Toolbar.Horizontal Panel.ToolbarSeparator">
-        <Setter Property="Width" Value="{StaticResource ToolbarSeparatorWidth}" />
-        <Setter Property="Height" Value="{StaticResource ToolbarSeparatorNormalHeight}" />
+        <Setter Property="Width" Value="{DynamicResource ToolbarSeparatorWidth}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarSeparatorNormalHeight}" />
         <Setter Property="Background" Value="{DynamicResource ToolbarSeparatorColor}" />
-        <Setter Property="Margin" Value="5,0,5,0" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarItemMargin}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="toolbar|Toolbar.Horizontal.CompactStyle Panel.ToolbarSeparator">
-        <Setter Property="Height" Value="{StaticResource ToolbarSeparatorCompactHeight}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarSeparatorCompactHeight}" />
     </Style>
     <Style Selector="toolbar|Toolbar.Vertical Panel.ToolbarSeparator">
-        <Setter Property="Width" Value="{StaticResource ToolbarSeparatorNormalHeight}" />
-        <Setter Property="Height" Value="{StaticResource ToolbarSeparatorWidth}" />
+        <Setter Property="Width" Value="{DynamicResource ToolbarSeparatorNormalHeight}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarSeparatorWidth}" />
         <Setter Property="Background" Value="{DynamicResource ToolbarSeparatorColor}" />
-        <Setter Property="Margin" Value="0,5,0,5" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarVerticalSeparatorMargin}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="toolbar|Toolbar.Vertical.CompactStyle Panel.ToolbarSeparator">
-        <Setter Property="Width" Value="{StaticResource ToolbarSeparatorCompactHeight}" />
+        <Setter Property="Width" Value="{DynamicResource ToolbarSeparatorCompactHeight}" />
     </Style>
 
     <!-- ToolbarLabel -->
     <Style Selector="Label.ToolbarLabel">
         <Setter Property="Foreground" Value="{DynamicResource ToolbarTextColor}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonNormalHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarButtonPadding}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="toolbar|Toolbar.CompactStyle Label.ToolbarLabel">
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonCompactHeight}" />
     </Style>
 
     <!-- ToolbarComboBox -->
     <Style Selector="ComboBox.ToolbarComboBox">
-        <Setter Property="MinWidth" Value="120" />
-        <Setter Property="Height" Value="{StaticResource ToolbarComboBoxNormalHeight}" />
-        <Setter Property="Margin" Value="5,0,5,0" />
-        <Setter Property="Padding" Value="10,2,0,2" />
-        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarComboBoxMinWidth}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarComboBoxNormalHeight}" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarItemMargin}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarComboBoxPadding}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ToolbarControlCornerRadius}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ToolbarComboBoxBorderColor}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="toolbar|Toolbar.CompactStyle ComboBox.ToolbarComboBox">
-        <Setter Property="Height" Value="{StaticResource ToolbarComboBoxCompactHeight}" />
+        <Setter Property="Height" Value="{DynamicResource ToolbarComboBoxCompactHeight}" />
     </Style>
     <Style Selector="ComboBox.ToolbarComboBox ComboBoxItem">
         <Setter Property="BorderBrush" Value="{DynamicResource ToolbarComboBoxItemBorderColor}" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ToolbarComboBoxItemBorderThickness}" />
     </Style>
 
     <!-- ToolbarCheckBox -->
     <Style Selector="CheckBox.ToolbarCheckBox">
-        <Setter Property="Margin" Value="5,0,5,0" />
-        <Setter Property="Padding" Value="8,0,4,0" />
-        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarItemMargin}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarCheckBoxPadding}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ToolbarControlCornerRadius}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ToolbarComboBoxBorderColor}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <!-- Toolbar Item Margins -->
-    <Style Selector="toolbar|Toolbar.Horizontal > Border > Panel > StackPanel > :is(Control):nth-child(1)">
-        <Setter Property="Margin" Value="6,0,0,0" />
+    <Style Selector="ToggleButton.ToolbarToggleButton">
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonNormalHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarControlMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarButtonWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarActionPadding}" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarActionMargin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ToolbarControlCornerRadius}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="toolbar|Toolbar.Horizontal > Border > Panel > StackPanel > :is(Control):nth-last-child(1)">
-        <Setter Property="Margin" Value="0,0,6,0" />
+    <Style Selector="toolbar|Toolbar.CompactStyle ToggleButton.ToolbarToggleButton">
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonCompactHeight}" />
     </Style>
-    <Style Selector="toolbar|Toolbar.Vertical > Border > Panel > StackPanel > :is(Control):nth-child(1)">
-        <Setter Property="Margin" Value="0,6,0,0" />
+    <Style Selector="DropDownButton.ToolbarDropDownButton">
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonNormalHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarControlMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarButtonWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarActionPadding}" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarActionMargin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ToolbarControlCornerRadius}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
-    <Style Selector="toolbar|Toolbar.Vertical > Border > Panel > StackPanel > :is(Control):nth-last-child(1)">
-        <Setter Property="Margin" Value="0,0,0,6" />
+    <Style Selector="toolbar|Toolbar.CompactStyle DropDownButton.ToolbarDropDownButton">
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonCompactHeight}" />
+    </Style>
+    <Style Selector="SplitButton.ToolbarSplitButton">
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonNormalHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarControlMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarButtonWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarActionPadding}" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarActionMargin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ToolbarControlCornerRadius}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="toolbar|Toolbar.CompactStyle SplitButton.ToolbarSplitButton">
+        <Setter Property="Height" Value="{DynamicResource ToolbarButtonCompactHeight}" />
+    </Style>
+    <Style Selector="TextBox.ToolbarTextBox">
+        <Setter Property="Height" Value="{DynamicResource ToolbarInputNormalHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarControlMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarTextBoxMinWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarInputPadding}" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarInputMargin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ToolbarControlCornerRadius}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="toolbar|Toolbar.CompactStyle TextBox.ToolbarTextBox">
+        <Setter Property="Height" Value="{DynamicResource ToolbarInputCompactHeight}" />
+    </Style>
+    <Style Selector="NumericUpDown.ToolbarNumericUpDown">
+        <Setter Property="Height" Value="{DynamicResource ToolbarInputNormalHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarControlMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarNumericUpDownMinWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource ToolbarInputPadding}" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarInputMargin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ToolbarControlCornerRadius}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="toolbar|Toolbar.CompactStyle NumericUpDown.ToolbarNumericUpDown">
+        <Setter Property="Height" Value="{DynamicResource ToolbarInputCompactHeight}" />
+    </Style>
+    <Style Selector="Slider.ToolbarSlider">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Slider.ToolbarSlider:horizontal">
+        <Setter Property="MinWidth" Value="{DynamicResource ToolbarSliderMinWidth}" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarHorizontalSpacing}" />
+    </Style>
+    <Style Selector="Slider.ToolbarSlider:vertical">
+        <Setter Property="MinHeight" Value="{DynamicResource ToolbarSliderMinHeight}" />
+        <Setter Property="Margin" Value="{DynamicResource ToolbarVerticalSliderMargin}" />
+    </Style>
+    <Style Selector="Slider.ToolbarSlider:horizontal[TickPlacement=None] /template/ Grid#HorizontalTemplate > Track#PART_Track">
+        <Setter Property="Grid.Row" Value="0" />
+        <Setter Property="Grid.RowSpan" Value="3" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Slider.ToolbarSlider:vertical[TickPlacement=None] /template/ Grid#VerticalTemplate > Track#PART_Track">
+        <Setter Property="Grid.Column" Value="0" />
+        <Setter Property="Grid.ColumnSpan" Value="3" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ContentControl.ToolbarItemHost">
+        <Setter Property="Margin" Value="{DynamicResource ToolbarInputMargin}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="toolbar|Toolbar.Horizontal > Border > Panel > StackPanel">
+        <Setter Property="Margin" Value="{DynamicResource ToolbarHorizontalSpacing}" />
+    </Style>
+    <Style Selector="toolbar|Toolbar.Vertical > Border > Panel > StackPanel">
+        <Setter Property="Margin" Value="{DynamicResource ToolbarVerticalPanelMargin}" />
     </Style>
 </themes:MiniToolbarStyles>

@@ -1,110 +1,155 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:toolbar="clr-namespace:MiniToolbar.Avalonia;assembly=MiniToolbar.Avalonia"
-        xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
-        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="450"
-        Width="900" Height="450"
+        xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         x:Class="DemoApp.MainWindow"
-        Title="MiniToolbar.Avalonia">
-
+        Title="MiniToolbar.Avalonia — Demo" Width="1060" Height="700"
+        MinWidth="960" MinHeight="640">
     <Window.Styles>
-        <!-- Set material icon size to 24x24 on toolbar buttons -->
-        <Style Selector="Button.ToolbarButton materialIcons|MaterialIcon">
+        <Style Selector="icons|MaterialIcon">
             <Setter Property="Width" Value="24" />
             <Setter Property="Height" Value="24" />
-            <Setter Property="Opacity" Value="0.8" />
+        </Style>
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Opacity" Value="0.7" />
+        </Style>
+        <Style Selector="Border.card">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
         </Style>
     </Window.Styles>
+    <Grid Margin="28" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+                <TextBlock Text="MiniToolbar" FontSize="30" FontWeight="SemiBold" />
+                <TextBlock Text="Small controls. Familiar actions. Built for Avalonia." Opacity="0.65" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <TextBlock Text="Avalonia 12 · .NET 10" VerticalAlignment="Center" Opacity="0.6" />
+                <Button x:Name="ThemeButton" Content="Switch to dark" Click="ToggleTheme" />
+            </StackPanel>
+        </Grid>
 
-    <StackPanel Orientation="Horizontal">
-        <StackPanel Orientation="Vertical" Width="550">
-            <DockPanel>
-                <!-- Menu -->
-                <Menu DockPanel.Dock="Top" Height="30">
-                    <MenuItem Header="_File">
-                        <MenuItem Header="_New..." />
-                        <MenuItem Header="_Open..." />
-                        <Separator />
-                        <MenuItem Header="_Exit" />
-                    </MenuItem>
-                    <MenuItem Header="_Edit">
-                        <MenuItem Header="Copy" />
-                        <MenuItem Header="Paste" />
-                    </MenuItem>
-                </Menu>
+        <Border Grid.Row="1" x:Name="ToolbarPreview" Classes="card"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+                <StackPanel Spacing="12">
+                    <TextBlock Classes="section" Text="NORMAL · ICONS AND LABELS" />
+                    <toolbar:Toolbar>
+                        <toolbar:ToolbarButton Text="New" Icon="{icons:MaterialIconExt Kind=FilePlusOutline}"
+                                               ToolTip.Tip="Create a document" Click="ToolbarAction" />
+                        <toolbar:ToolbarButton Text="Open" Icon="{icons:MaterialIconExt Kind=FolderOpenOutline}"
+                                               ToolTip.Tip="Open a document" Click="ToolbarAction" />
+                        <toolbar:ToolbarButton Text="Save" Icon="{icons:MaterialIconExt Kind=ContentSaveOutline}"
+                                               ToolTip.Tip="Save changes" Click="ToolbarAction" />
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarButton Text="Resource" Icon="avares://DemoApp/Assets/Icon.png"
+                                               ToolTip.Tip="An embedded PNG loaded with avares://" Click="ToolbarAction" />
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarLabel Content="View" />
+                        <toolbar:ToolbarComboBox SelectedIndex="0" MinWidth="110">
+                            <ComboBoxItem Content="Design" /><ComboBoxItem Content="Preview" />
+                        </toolbar:ToolbarComboBox>
+                        <toolbar:ToolbarCheckBox Content="Snap" IsChecked="True" />
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarDropDownButton Content="Export">
+                            <toolbar:ToolbarDropDownButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem Header="Export as PNG" Click="MenuAction" />
+                                    <MenuItem Header="Export as PDF" Click="MenuAction" />
+                                </MenuFlyout>
+                            </toolbar:ToolbarDropDownButton.Flyout>
+                        </toolbar:ToolbarDropDownButton>
+                        <toolbar:ToolbarSplitButton Content="Run" Click="RunAction">
+                            <toolbar:ToolbarSplitButton.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem Header="Run selection" Click="MenuAction" />
+                                    <MenuItem Header="Run all" Click="MenuAction" />
+                                </MenuFlyout>
+                            </toolbar:ToolbarSplitButton.Flyout>
+                        </toolbar:ToolbarSplitButton>
+                        <toolbar:ToolbarTextBox MinWidth="120" PlaceholderText="Search…" AutomationProperties.Name="Search" />
+                    </toolbar:Toolbar>
+                    <TextBlock Classes="section" Text="COMPACT · ICONS WITH TEXT-ONLY FALLBACK" Margin="0,4,0,0" />
+                    <toolbar:Toolbar DisplayMode="Compact">
+                        <toolbar:ToolbarButton Text="Undo" Icon="{icons:MaterialIconExt Kind=Undo}"
+                                               ToolTip.Tip="Undo" Click="ToolbarAction" />
+                        <toolbar:ToolbarButton Text="Redo" Icon="{icons:MaterialIconExt Kind=Redo}"
+                                               ToolTip.Tip="Redo (unavailable)" IsEnabled="False" />
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarButton Text="Cut" Icon="{icons:MaterialIconExt Kind=ContentCut}"
+                                               ToolTip.Tip="Cut" Click="ToolbarAction" />
+                        <toolbar:ToolbarButton Text="Copy" Icon="{icons:MaterialIconExt Kind=ContentCopy}"
+                                               ToolTip.Tip="Copy" Click="ToolbarAction" />
+                        <toolbar:ToolbarButton Text="Paste" Icon="{icons:MaterialIconExt Kind=ContentPaste}"
+                                               ToolTip.Tip="Paste" Click="ToolbarAction" />
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarButton Text="Publish" Click="ToolbarAction" />
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarLabel Content="Zoom" />
+                        <toolbar:ToolbarComboBox SelectedIndex="1" MinWidth="90">
+                            <ComboBoxItem Content="75%" /><ComboBoxItem Content="100%" /><ComboBoxItem Content="150%" />
+                        </toolbar:ToolbarComboBox>
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarToggleButton Content="B" FontWeight="Bold" ToolTip.Tip="Bold" IsChecked="True"
+                                                     AutomationProperties.Name="Bold" />
+                        <toolbar:ToolbarToggleButton Content="I" FontStyle="Italic" ToolTip.Tip="Italic"
+                                                     AutomationProperties.Name="Italic" />
+                        <toolbar:ToolbarNumericUpDown Minimum="1" Maximum="100" Value="12"
+                                                      AutomationProperties.Name="Font size" />
+                        <toolbar:ToolbarSlider MinWidth="80" Width="80" Minimum="0" Maximum="100" Value="60"
+                                               AutomationProperties.Name="Opacity" />
+                        <toolbar:ToolbarItemHost>
+                            <Border Background="#DDEDE4" CornerRadius="4" Padding="6,3">
+                                <TextBlock Text="Ready" Foreground="#205C3D" FontSize="12" />
+                            </Border>
+                        </toolbar:ToolbarItemHost>
+                    </toolbar:Toolbar>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="12">
+                    <TextBlock Classes="section" Text="VERTICAL" />
+                    <toolbar:Toolbar Orientation="Vertical" DisplayMode="Compact" HorizontalAlignment="Center">
+                        <toolbar:ToolbarButton Text="Select" Icon="{icons:MaterialIconExt Kind=CursorDefaultOutline}"
+                                               ToolTip.Tip="Select" Click="ToolbarAction" />
+                        <toolbar:ToolbarButton Text="Move" Icon="{icons:MaterialIconExt Kind=CursorMove}"
+                                               ToolTip.Tip="Move" Click="ToolbarAction" />
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarToggleButton IsChecked="True" ToolTip.Tip="Pin tools" AutomationProperties.Name="Pin tools"
+                                                     Content="{icons:MaterialIconExt Kind=PinOutline}" />
+                        <toolbar:ToolbarToggleButton ToolTip.Tip="Show grid" AutomationProperties.Name="Show grid"
+                                                     Content="{icons:MaterialIconExt Kind=Grid}" />
+                        <toolbar:ToolbarSeparator />
+                        <toolbar:ToolbarButton Text="Settings" Icon="{icons:MaterialIconExt Kind=CogOutline}"
+                                               ToolTip.Tip="Settings" Click="ToolbarAction" />
+                    </toolbar:Toolbar>
+                </StackPanel>
+            </Grid>
+        </Border>
 
-                <!-- Toolbar (Horizontal) -->
-                <toolbar:Toolbar DockPanel.Dock="Top">
-                    <toolbar:ToolbarButton Text="Folder" Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}" />
-                    <toolbar:ToolbarButton Text="Deploy" Icon="{materialIcons:MaterialIconExt Kind=Cube}" />
-                    <toolbar:ToolbarSeparator />
-                    <toolbar:ToolbarButton Text="Settings" Icon="{materialIcons:MaterialIconExt Kind=Settings}" />
-                    <toolbar:ToolbarSeparator />
-                    <toolbar:ToolbarLabel>Label</toolbar:ToolbarLabel>
-                    <toolbar:ToolbarComboBox SelectedIndex="0">
-                        <ComboBoxItem>Avalonia</ComboBoxItem>
-                        <ComboBoxItem>.NET MAUI</ComboBoxItem>
-                        <ComboBoxItem>WinForms</ComboBoxItem>
-                    </toolbar:ToolbarComboBox>
-                    <toolbar:ToolbarSeparator />
-                    <toolbar:ToolbarCheckBox>Check</toolbar:ToolbarCheckBox>
-                    <toolbar:ToolbarSeparator />
-                </toolbar:Toolbar>
-                <TextBlock Height="120" Padding="8,5">Welcome to Avalonia!</TextBlock>
-            </DockPanel>
-
-            <!-- Window Separator -->
-            <Panel Height="3" Background="DarkGray" />
-
-            <DockPanel>
-                <!-- Menu -->
-                <Menu DockPanel.Dock="Top" Height="30">
-                    <MenuItem Header="_File">
-                        <MenuItem Header="_New..." />
-                        <MenuItem Header="_Open..." />
-                        <Separator />
-                        <MenuItem Header="_Exit" />
-                    </MenuItem>
-                    <MenuItem Header="_Edit">
-                        <MenuItem Header="Copy" />
-                        <MenuItem Header="Paste" />
-                    </MenuItem>
-                </Menu>
-
-                <!-- Toolbar (Horizontal + Compact) -->
-                <toolbar:Toolbar DisplayMode="Compact" DockPanel.Dock="Top">
-                    <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}" />
-                    <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=Cube}" />
-                    <toolbar:ToolbarSeparator />
-                    <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=Settings}" />
-                    <toolbar:ToolbarSeparator />
-                    <toolbar:ToolbarLabel>Label</toolbar:ToolbarLabel>
-                    <toolbar:ToolbarComboBox SelectedIndex="0">
-                        <ComboBoxItem>Avalonia</ComboBoxItem>
-                        <ComboBoxItem>.NET MAUI</ComboBoxItem>
-                        <ComboBoxItem>WinForms</ComboBoxItem>
-                    </toolbar:ToolbarComboBox>
-                    <toolbar:ToolbarSeparator />
-                    <toolbar:ToolbarCheckBox>Check</toolbar:ToolbarCheckBox>
-                    <toolbar:ToolbarSeparator />
-                </toolbar:Toolbar>
-                <TextBlock Height="120" Padding="8,5">Welcome to Avalonia!</TextBlock>
-            </DockPanel>
-        </StackPanel>
-
-        <!-- Window Separator -->
-        <Panel Width="3" Background="DarkGray" />
-
-        <!-- Toolbar (Vertical) -->
-        <toolbar:Toolbar DockPanel.Dock="Left" DisplayMode="Compact" Orientation="Vertical">
-            <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=FolderOutline}" />
-            <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=Cube}" />
-            <toolbar:ToolbarSeparator />
-            <toolbar:ToolbarButton Icon="{materialIcons:MaterialIconExt Kind=Settings}" />
-        </toolbar:Toolbar>
-        <TextBlock Height="120" Padding="8,5" VerticalAlignment="Top">Welcome to Avalonia!</TextBlock>
-    </StackPanel>
-
+        <Border Grid.Row="2" Classes="card">
+            <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Live collection" FontSize="19" FontWeight="SemiBold" />
+                        <TextBlock Text="Add, move, and remove items without recreating the other controls." Opacity="0.65" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button Content="Add item" Click="AddItem" />
+                        <Button Content="Move first" Click="MoveItem" />
+                        <Button Content="Remove last" Click="RemoveItem" />
+                    </StackPanel>
+                </Grid>
+                <toolbar:Toolbar Grid.Row="1" x:Name="LiveToolbar" />
+                <TextBlock Grid.Row="3" x:Name="CollectionStatus" Opacity="0.6" />
+            </Grid>
+        </Border>
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="ActionStatus" Text="Ready — try an action in any toolbar." Opacity="0.65" />
+            <TextBlock Grid.Column="1" Text="Tab to focus · Space or Enter to activate" Opacity="0.5" />
+        </Grid>
+    </Grid>
 </Window>

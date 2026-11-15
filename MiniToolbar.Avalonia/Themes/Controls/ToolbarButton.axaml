@@ -5,30 +5,27 @@
                     xmlns:media="clr-namespace:Avalonia.Media;assembly=Avalonia.Base"
                     xmlns:converters="clr-namespace:MiniToolbar.Avalonia.Converters">
 
-    <!-- Converters to drive visibility from template bindings -->
-    <converters:NullToBoolConverter x:Key="NullToBool" />
-    <converters:StringNotNullOrEmptyConverter x:Key="StringNotNullOrEmpty" />
-
     <converters:StringToBitmapConverter x:Key="StringToBitmap" />
 
     <!-- Control template for ToolbarButton to provide a flexible and themed appearance -->
     <ControlTheme x:Key="{x:Type toolbar:ToolbarButton}" TargetType="toolbar:ToolbarButton">
+        <Setter Property="AutomationProperties.Name" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ToolbarButtonBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ToolbarButtonCornerRadius}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border x:Name="PART_Border"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="6"
-                        Padding="6"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}"
                         Focusable="False">
                     <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <ContentControl x:Name="PART_Icon"
                                         Content="{TemplateBinding Icon}"
-                                        IsVisible="{TemplateBinding Icon, Converter={StaticResource NullToBool}}"
                                         HorizontalAlignment="Center">
                             <ContentControl.DataTemplates>
                                 <DataTemplate DataType="{x:Type sys:String}">
@@ -44,9 +41,13 @@
                             </ContentControl.DataTemplates>
                         </ContentControl>
                         <!-- Text: only visible when non-empty -->
-                        <TextBlock Text="{TemplateBinding Text}"
-                                   IsVisible="{TemplateBinding Text, Converter={StaticResource StringNotNullOrEmpty}}"
+                        <TextBlock x:Name="PART_Text" Text="{TemplateBinding Text}"
                                    HorizontalAlignment="Center" />
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </StackPanel>
                 </Border>
             </ControlTemplate>
